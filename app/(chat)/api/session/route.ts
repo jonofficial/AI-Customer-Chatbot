@@ -1,7 +1,8 @@
 import { NextRequest } from "next/server";
+
+import { generateConversationSummary } from "@/ai/actions";
 import { auth } from "@/app/(auth)/auth";
 import { getChatById, updateChatSession, getChatsByUserId } from "@/db/queries";
-import { generateConversationSummary } from "@/ai/actions";
 
 export async function GET(request: NextRequest) {
   const session = await auth();

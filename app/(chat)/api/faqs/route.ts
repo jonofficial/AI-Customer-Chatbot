@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { auth } from "@/app/(auth)/auth";
+
 import {
   getAllFAQs,
   getFAQByCategory,

@@ -1,8 +1,9 @@
 import { Metadata } from "next";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/custom/navbar";
-import { ThemeProvider } from "@/components/custom/theme-provider";
+
 import "./globals.css";
+import { ThemeProvider } from "@/components/custom/theme-provider";
 
 export const metadata: Metadata = {
   title: "Jonathan's Customer Chatbot",

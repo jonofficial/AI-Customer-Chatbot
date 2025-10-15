@@ -57,7 +57,7 @@ export function Chat({
             <div className="flex flex-row gap-4 px-4 w-full md:w-[500px] md:px-0">
               <div className="size-[24px] border rounded-sm p-1 flex flex-col justify-center items-center shrink-0 text-zinc-500">
                 <svg
-                  className="animate-spin h-4 w-4 text-zinc-500"
+                  className="animate-spin size-4 text-zinc-500"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
@@ -80,9 +80,9 @@ export function Chat({
               <div className="flex flex-col gap-1 w-full">
                 <div className="flex items-center gap-2">
                   <div className="flex space-x-1">
-                    <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
-                    <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-                    <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce"></div>
+                    <div className="size-2 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    <div className="size-2 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                    <div className="size-2 bg-zinc-400 rounded-full animate-bounce"></div>
                   </div>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400">
                     AI is thinking...

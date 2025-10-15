@@ -1,50 +1,45 @@
 # AI Customer Support Bot
 
-An intelligent customer support chatbot powered by Google Gemini AI, built with Next.js and the Vercel AI SDK. This system provides automated customer support with FAQ matching, sentiment analysis, contextual memory, and intelligent escalation to human agents.
+An intelligent customer support chatbot powered by Google Gemini AI, built with Next.js and the Vercel AI SDK. This system provides automated customer support with FAQ matching, sentiment analysis, contextual memory, and intelligent escalation to human agents. All travel, flight, and booking features have been removed; this bot is focused solely on general customer support for digital products and services.
 
 ## 🎯 Project Overview
 
 This AI Customer Support Bot simulates real-world customer support interactions by:
 
-- Answering common questions using a comprehensive FAQ database
-- Maintaining conversation context throughout the session
-- Analyzing customer sentiment to detect frustration or urgency
-- Automatically escalating complex issues to human support agents
-- Tracking and managing support sessions with detailed analytics
+- Automated answers to common customer questions using a robust FAQ database
+- Context-aware conversation memory for multi-turn support
+- Sentiment analysis to detect frustration, urgency, or escalation needs
+- Automatic escalation to human agents for complex or unresolved issues
+- Session tracking and analytics for support quality and resolution rates
 
 ## ✨ Features
 
 ### Core Functionality
 
-- **AI-Powered Responses**: Uses Google Gemini 2.5 Flash for natural, helpful responses
-- **FAQ Database**: 20+ pre-loaded FAQs across multiple categories (account, billing, technical, privacy)
-- **Intelligent FAQ Matching**: AI analyzes queries and finds the most relevant FAQ answers
-- **Contextual Memory**: Maintains conversation history for coherent multi-turn interactions
-- **Sentiment Analysis**: Detects customer frustration, urgency, and emotional tone
-- **Automatic Escalation**: Triggers human handoff based on:
-  - High frustration levels
-  - Complex queries beyond FAQ scope
-  - Customer requests for human agent
-  - Failed resolution attempts (3+ tries)
-  - Sensitive account/billing issues
+- **AI-Powered Responses**: Uses Google Gemini 2.5 Flash for natural, helpful support
+- **FAQ Database**: 20+ pre-loaded FAQs (account, billing, technical, privacy)
+- **Intelligent FAQ Matching**: AI finds and adapts the best FAQ answer for each query
+- **Contextual Memory**: Maintains session history for coherent support
+- **Sentiment Analysis**: Detects frustration, urgency, and emotional tone
+- **Automatic Escalation**: Hands off to human agents when needed (frustration, complexity, failed attempts, sensitive issues)
 
 ### Session Management
 
-- **Real-time Session Tracking**: Monitors conversation status (active, escalated, resolved)
-- **Conversation Summarization**: AI-generated summaries of support interactions
-- **Escalation Management**: Priority-based queue system for human agents
-- **Analytics**: Track sentiment trends, resolution rates, escalation reasons
+- **Session Tracking**: Monitors status (active, escalated, resolved)
+- **Conversation Summarization**: AI-generated summaries for each support session
+- **Escalation Management**: Priority queue for human agents
+- **Analytics**: Track sentiment, resolution rates, escalation reasons
 
 ### API Endpoints
 
-- `POST /api/chat` - Main chat interface with streaming responses
-- `GET /api/faqs` - Retrieve FAQs (all, by category, or search)
-- `POST /api/faqs` - Create new FAQ entries
-- `GET /api/escalations` - View escalated cases
-- `POST /api/escalations` - Create escalation
-- `PATCH /api/escalations` - Update escalation status
-- `GET /api/session` - Get session details and analytics
-- `PATCH /api/session` - Update session status and generate summaries
+- `POST /api/chat` — Main chat interface (streaming AI responses)
+- `GET /api/faqs` — Retrieve FAQs (all, by category, or search)
+- `POST /api/faqs` — Create new FAQ entries
+- `GET /api/escalations` — View escalated cases
+- `POST /api/escalations` — Create escalation
+- `PATCH /api/escalations` — Update escalation status
+- `GET /api/session` — Get session details and analytics
+- `PATCH /api/session` — Update session status and generate summaries
 
 ## 🛠️ Tech Stack
 
@@ -107,11 +102,11 @@ BLOB_READ_WRITE_TOKEN=your_vercel_blob_token_here
 
 ### 4. Database Setup
 
-Run migrations to create tables:
-
-\`\`\`bash
-pnpm exec tsx db/migrate.ts
-\`\`\`
+- **Google Gemini API**: [https://ai.google.dev/](https://ai.google.dev/)
+- **PostgreSQL**: [Vercel Postgres](https://vercel.com/storage/postgres), [Neon](https://neon.tech/), [Supabase](https://supabase.com/), or local PostgreSQL
+- **Auth Secret**: Generate with \`openssl rand -base64 32\`
+- **Blob Storage**: [Vercel Blob](https://vercel.com/storage/blob) (optional)
+  \`\`\`
 
 Seed the FAQ database:
 
@@ -416,28 +411,9 @@ Summarize this customer support conversation in 2-3 sentences. Include:
 
 ## 🤝 Contributing
 
-Contributions welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
 ## 📄 License
 
 MIT License - see LICENSE file for details
-
-## 👨‍💻 Author
-
-Built as part of an AI/LLM development assessment project.
-
-## 🆘 Support
-
-For issues or questions:
-
-- Open a GitHub issue
-- Check the FAQ database
-- Review the documentation above
 
 ---
 

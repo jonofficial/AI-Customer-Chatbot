@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import Link from "next/link";
 
+import Link from "next/link";
 import { MessageIcon } from "./icons";
 
 export const Overview = () => {
@@ -22,8 +22,8 @@ export const Overview = () => {
           Welcome to our AI-powered customer support! 👋
         </p>
         <p>
-          I'm here to help you 24/7 with any questions or issues you might have.
-          I can assist you with:
+          I&apos;m here to help you 24/7 with any questions or issues you might
+          have. I can assist you with:
         </p>
         <ul className="list-disc list-inside space-y-2 ml-2">
           <li>Account management and settings</li>
@@ -34,9 +34,9 @@ export const Overview = () => {
         </ul>
         <p>
           I have access to our comprehensive FAQ database and can provide
-          instant answers to common questions. If I'm unable to help with your
-          specific issue, I'll connect you with a human support agent right
-          away.
+          instant answers to common questions. If I&apos;m unable to help with
+          your specific issue, I&apos;ll connect you with a human support agent
+          right away.
         </p>
         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mt-2">
           <p className="text-blue-800 dark:text-blue-300 font-medium">
