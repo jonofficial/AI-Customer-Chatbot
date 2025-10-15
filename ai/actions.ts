@@ -4,11 +4,11 @@ import { z } from "zod";
 import { geminiFlashModel } from ".";
 import { searchFAQs } from "@/db/queries";
 
-// Analyze customer sentiment
+// Analyze customer sentiment for context (no auto-escalation)
 export async function analyzeSentiment({ message }: { message: string }) {
   const { object: sentiment } = await generateObject({
     model: geminiFlashModel,
-    prompt: `Analyze the sentiment of this customer message: "${message}". Consider frustration level, urgency, and emotional tone.`,
+    prompt: `Analyze the sentiment of this customer message: "${message}". Consider frustration level, urgency, and emotional tone. This is for context only - do not suggest escalation.`,
     schema: z.object({
       sentiment: z
         .enum(["positive", "neutral", "negative", "very-negative"])
@@ -21,55 +21,52 @@ export async function analyzeSentiment({ message }: { message: string }) {
       urgency: z
         .enum(["low", "medium", "high", "critical"])
         .describe("How urgent the customer's issue is"),
-      shouldEscalate: z
-        .boolean()
-        .describe(
-          "Whether this should be escalated to human support based on sentiment"
-        ),
-      escalationReason: z
+      emotionalTone: z
         .string()
-        .optional()
-        .describe("Reason for escalation if shouldEscalate is true"),
+        .describe("Brief description of the emotional tone for response adaptation"),
     }),
   });
 
   return sentiment;
 }
 
-// Check if query can be answered or needs escalation
-export async function shouldEscalateQuery({
+// Check if user explicitly requests human support
+export async function checkExplicitEscalationRequest({
   query,
   conversationHistory,
-  attemptCount,
 }: {
   query: string;
   conversationHistory: string;
-  attemptCount: number;
 }) {
   const { object: analysis } = await generateObject({
     model: geminiFlashModel,
-    prompt: `Analyze this customer support conversation and determine if it should be escalated to a human agent.
+    prompt: `Analyze this customer support conversation to determine if the user is explicitly requesting to speak with a human agent.
     
 Current query: "${query}"
 Conversation history: ${conversationHistory}
-Number of attempts to resolve: ${attemptCount}
 
-Escalate if:
-- Customer is requesting to speak with a human
-- The issue is too complex or requires manual intervention
-- Customer is very frustrated or angry
-- The bot has failed to resolve the issue after 3 attempts
-- The query involves sensitive account issues (billing disputes, security concerns)
-- The query is about something not covered in FAQs`,
+Look for explicit requests like:
+- "I want to speak to a human"
+- "Connect me to an agent"
+- "I need to talk to someone"
+- "Can I speak to a representative"
+- "I want to talk to a person"
+
+Do NOT escalate for:
+- General frustration or complaints
+- Complex technical issues
+- Questions not in FAQs
+- Multiple attempts to resolve
+
+Only escalate if the user explicitly asks for human support.`,
     schema: z.object({
-      shouldEscalate: z.boolean().describe("Whether to escalate to human"),
-      reason: z.string().describe("Detailed reason for the decision"),
-      suggestedPriority: z
-        .enum(["low", "medium", "high", "urgent"])
-        .describe("Priority level if escalated"),
-      category: z
+      explicitRequest: z.boolean().describe("Whether user explicitly requested human support"),
+      requestType: z
+        .enum(["direct", "indirect", "none"])
+        .describe("Type of human support request"),
+      suggestedResponse: z
         .string()
-        .describe("Category of the issue (technical, billing, account, etc.)"),
+        .describe("Suggested response approach based on the request"),
     }),
   });
 

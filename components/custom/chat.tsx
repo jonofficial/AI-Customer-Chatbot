@@ -2,7 +2,8 @@
 
 import { Attachment, Message } from "ai";
 import { useChat } from "ai/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 
 import { Message as PreviewMessage } from "@/components/custom/message";
 import { useScrollToBottom } from "@/components/custom/use-scroll-to-bottom";
@@ -17,6 +18,7 @@ export function Chat({
   id: string;
   initialMessages: Array<Message>;
 }) {
+  const { data: session } = useSession();
   const { messages, handleSubmit, input, setInput, append, isLoading, stop } =
     useChat({
       id,
@@ -32,6 +34,55 @@ export function Chat({
     useScrollToBottom<HTMLDivElement>();
 
   const [attachments, setAttachments] = useState<Array<Attachment>>([]);
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Save chat to database when messages change
+  useEffect(() => {
+    const saveChat = async () => {
+      if (messages.length > 0 && session?.user?.id) {
+        setIsSaving(true);
+        try {
+          await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              id,
+              messages,
+              userId: session.user.id,
+            }),
+          });
+        } catch (error) {
+          console.error("Failed to save chat:", error);
+        } finally {
+          setIsSaving(false);
+        }
+      }
+    };
+
+    // Debounce the save operation
+    const timeoutId = setTimeout(saveChat, 1000);
+    return () => clearTimeout(timeoutId);
+  }, [messages, id, session?.user?.id]);
+
+  // Save chat when user navigates away
+  useEffect(() => {
+    const handleBeforeUnload = () => {
+      if (messages.length > 0 && session?.user?.id) {
+        // Use sendBeacon for reliable delivery when page is unloading
+        const data = JSON.stringify({
+          id,
+          messages,
+          userId: session.user.id,
+        });
+        navigator.sendBeacon("/api/chat", data);
+      }
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [messages, id, session?.user?.id]);
 
   return (
     <div className="flex flex-row justify-center pb-4 md:pb-8 h-dvh bg-background">
@@ -98,19 +149,27 @@ export function Chat({
           />
         </div>
 
-        <form className="flex flex-row gap-2 relative items-end w-full md:max-w-[500px] max-w-[calc(100dvw-32px) px-4 md:px-0">
-          <MultimodalInput
-            input={input}
-            setInput={setInput}
-            handleSubmit={handleSubmit}
-            isLoading={isLoading}
-            stop={stop}
-            attachments={attachments}
-            setAttachments={setAttachments}
-            messages={messages}
-            append={append}
-          />
-        </form>
+        <div className="flex flex-col gap-2 w-full md:max-w-[500px] max-w-[calc(100dvw-32px)] px-4 md:px-0">
+          {isSaving && (
+            <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="size-2 bg-blue-500 rounded-full animate-pulse"></div>
+              <span>Saving chat...</span>
+            </div>
+          )}
+          <form className="flex flex-row gap-2 relative items-end w-full">
+            <MultimodalInput
+              input={input}
+              setInput={setInput}
+              handleSubmit={handleSubmit}
+              isLoading={isLoading}
+              stop={stop}
+              attachments={attachments}
+              setAttachments={setAttachments}
+              messages={messages}
+              append={append}
+            />
+          </form>
+        </div>
       </div>
     </div>
   );

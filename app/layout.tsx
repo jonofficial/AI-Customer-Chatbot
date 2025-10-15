@@ -4,6 +4,7 @@ import { Navbar } from "@/components/custom/navbar";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/custom/theme-provider";
+import { AuthSessionProvider } from "@/components/custom/session-provider";
 
 export const metadata: Metadata = {
   title: "Jonathan's Customer Chatbot",
@@ -18,16 +19,18 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Toaster position="top-center" />
-          <Navbar />
-          {children}
-        </ThemeProvider>
+        <AuthSessionProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <Toaster position="top-center" />
+            <Navbar />
+            {children}
+          </ThemeProvider>
+        </AuthSessionProvider>
       </body>
     </html>
   );

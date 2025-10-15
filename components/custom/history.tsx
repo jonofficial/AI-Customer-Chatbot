@@ -3,7 +3,7 @@
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 import cx from "classnames";
 import Link from "next/link";
-import { useParams, usePathname } from "next/navigation";
+import { useParams, usePathname, useRouter } from "next/navigation";
 import { User } from "next-auth";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -47,6 +47,7 @@ import {
 export const History = ({ user }: { user: User | undefined }) => {
   const { id } = useParams();
   const pathname = usePathname();
+  const router = useRouter();
 
   const [isHistoryVisible, setIsHistoryVisible] = useState(false);
   const {
@@ -64,25 +65,40 @@ export const History = ({ user }: { user: User | undefined }) => {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
+  const handleNewChat = () => {
+    // Navigate to new chat page
+    router.push("/");
+  };
+
   const handleDelete = async () => {
+    if (!deleteId) return;
+
     const deletePromise = fetch(`/api/chat?id=${deleteId}`, {
       method: "DELETE",
     });
 
     toast.promise(deletePromise, {
       loading: "Deleting chat...",
-      success: () => {
-        mutate((history) => {
-          if (history) {
-            return history.filter((h) => h.id !== id);
-          }
-        });
-        return "Chat deleted successfully";
+      success: async (response) => {
+        if (response.ok) {
+          mutate((history) => {
+            if (history) {
+              return history.filter((h) => h.id !== deleteId);
+            }
+          });
+          setShowDeleteDialog(false);
+          setDeleteId(null);
+          return "Chat deleted successfully";
+        } else {
+          const errorText = await response.text();
+          throw new Error(errorText || "Failed to delete chat");
+        }
       },
-      error: "Failed to delete chat",
+      error: (error) => {
+        console.error("Delete error:", error);
+        return `Failed to delete chat: ${error.message}`;
+      },
     });
-
-    setShowDeleteDialog(false);
   };
 
   return (
@@ -127,12 +143,10 @@ export const History = ({ user }: { user: User | undefined }) => {
             {user && (
               <Button
                 className="font-normal text-sm flex flex-row justify-between text-white"
-                asChild
+                onClick={handleNewChat}
               >
-                <Link href="/">
-                  <div>Start a new chat</div>
-                  <PencilEditIcon size={14} />
-                </Link>
+                <div>Start a new chat</div>
+                <PencilEditIcon size={14} />
               </Button>
             )}
 

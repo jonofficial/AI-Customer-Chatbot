@@ -34,9 +34,8 @@ export const Overview = () => {
         </ul>
         <p>
           I have access to our comprehensive FAQ database and can provide
-          instant answers to common questions. If I&apos;m unable to help with
-          your specific issue, I&apos;ll connect you with a human support agent
-          right away.
+          instant answers to common questions. I&apos;m designed to help you
+          directly with your queries and provide clear, actionable guidance.
         </p>
         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mt-2">
           <p className="text-blue-800 dark:text-blue-300 font-medium">
