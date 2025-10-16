@@ -290,17 +290,6 @@ IMPORTANT GUIDELINES:
 - RESTful API design
 - Error handling and logging
 
-## 🎥 Demo Video
-
-[Link to demo video showing the bot in action]
-
-Features demonstrated:
-
-1. Answering FAQs automatically
-2. Maintaining conversation context
-3. Detecting frustration and escalating
-4. Human handoff simulation
-5. Session analytics and summaries
 
 ## 📁 Project Structure
 
